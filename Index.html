@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clever Cloud — Comparatifs concurrents</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cc-orange: #F97316;
+    --cc-orange-light: #FFF7ED;
+    --cc-orange-border: #FDBA74;
+    --navy: #0F172A;
+    --navy-mid: #1E293B;
+    --slate: #334155;
+    --muted: #64748B;
+    --light: #F8FAFC;
+    --border: #E2E8F0;
+    --white: #FFFFFF;
+    --green: #16A34A;
+    --green-light: #F0FDF4;
+    --green-border: #86EFAC;
+    --red: #DC2626;
+    --red-light: #FEF2F2;
+    --red-border: #FCA5A5;
+    --blue: #2563EB;
+    --blue-light: #EFF6FF;
+    --blue-border: #93C5FD;
+    --amber: #D97706;
+    --amber-light: #FFFBEB;
+    --amber-border: #FCD34D;
+    --radius: 12px;
+    --radius-sm: 8px;
+    --shadow: 0 1px 3px rgba(0,0,0,.06), 0 4px 16px rgba(0,0,0,.04);
+    --shadow-md: 0 4px 20px rgba(0,0,0,.08);
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--light);
+    color: var(--navy);
+    min-height: 100vh;
+    padding: 0;
+  }
+
+  /* ── HEADER ── */
+  .page-header {
+    background: var(--navy);
+    color: white;
+    padding: 36px 48px 32px;
+    position: relative;
+    overflow: hidden;
+  }
+  .page-header::after {
+    content: '';
+    position: absolute;
+    right: -60px;
+    top: -60px;
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;
+    background: var(--cc-orange);
+    opacity: 0.07;
+  }
+  .header-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .logo-mark {
+    width: 40px;
+    height: 40px;
+    background: var(--cc-orange);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .logo-mark svg { width: 22px; height: 22px; fill: white; }
+  .logo-name { font-size: 18px; font-weight: 700; letter-spacing: -.3px; }
+  .logo-name span { color: var(--cc-orange); }
+  .page-header h1 { font-size: 28px; font-weight: 700; letter-spacing: -.5px; line-height: 1.2; }
+  .page-header p { color: rgba(255,255,255,.6); font-size: 15px; margin-top: 8px; }
+
+  /* ── TABS ── */
+  .tab-bar {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    padding: 0 48px;
+    display: flex;
+    gap: 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 1px 8px rgba(0,0,0,.05);
+  }
+  .tab {
+    padding: 16px 28px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--muted);
+    border-bottom: 2px solid transparent;
+    transition: all .2s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+  }
+  .tab:hover { color: var(--navy); }
+  .tab.active { color: var(--cc-orange); border-bottom-color: var(--cc-orange); }
+  .tab-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--border);
+  }
+  .tab.active .tab-dot { background: var(--cc-orange); }
+
+  /* ── CONTENT ── */
+  .content { display: none; padding: 40px 48px 80px; max-width: 1100px; margin: 0 auto; }
+  .content.active { display: block; }
+
+  /* ── HERO MATCHUP ── */
+  .matchup {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 40px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 32px;
+    box-shadow: var(--shadow);
+  }
+  .matchup-player {
+    text-align: center;
+  }
+  .player-icon {
+    width: 64px; height: 64px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    margin: 0 auto 14px;
+  }
+  .player-icon.cc { background: #FFF7ED; border: 1.5px solid var(--cc-orange-border); }
+  .player-icon.competitor { background: var(--light); border: 1.5px solid var(--border); }
+  .matchup-player h2 { font-size: 20px; font-weight: 700; letter-spacing: -.3px; }
+  .matchup-player p { font-size: 13px; color: var(--muted); margin-top: 4px; }
+  .vs-badge {
+    width: 44px; height: 44px;
+    background: var(--navy);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    flex-shrink: 0;
+  }
+  .verdict-bar {
+    grid-column: 1 / -1;
+    border-top: 1px solid var(--border);
+    padding-top: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .verdict-bar p { font-size: 14px; color: var(--muted); line-height: 1.5; }
+  .verdict-bar strong { color: var(--navy); }
+  .verdict-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--green-light);
+    color: var(--green);
+    border: 1px solid var(--green-border);
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  /* ── SECTION ── */
+  .section-title {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 16px;
+    margin-top: 36px;
+  }
+
+  /* ── CATEGORY GRID ── */
+  .category-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 16px;
+  }
+  .category-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    box-shadow: var(--shadow);
+  }
+  .category-card.cc-wins { border-top: 3px solid var(--cc-orange); }
+  .category-card.tie { border-top: 3px solid var(--blue); }
+  .category-card.competitor-wins { border-top: 3px solid var(--slate); }
+  .cat-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+  .cat-icon-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .cat-icon {
+    width: 36px; height: 36px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+    background: var(--light);
+  }
+  .cat-name { font-size: 14px; font-weight: 600; color: var(--navy); }
+  .winner-badge {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 20px;
+  }
+  .winner-badge.cc { background: var(--cc-orange-light); color: var(--cc-orange); border: 1px solid var(--cc-orange-border); }
+  .winner-badge.tie { background: var(--blue-light); color: var(--blue); border: 1px solid var(--blue-border); }
+  .winner-badge.comp { background: var(--light); color: var(--slate); border: 1px solid var(--border); }
+
+  .comparison-rows { display: flex; flex-direction: column; gap: 8px; }
+  .comp-row {
+    display: grid;
+    grid-template-columns: 1fr 24px 1fr;
+    align-items: start;
+    gap: 8px;
+    font-size: 12.5px;
+  }
+  .comp-cell { line-height: 1.45; color: var(--slate); }
+  .comp-cell.good { color: #15803D; }
+  .comp-cell.bad { color: var(--red); }
+  .comp-cell.right { text-align: right; }
+  .comp-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--border);
+    margin-top: 5px;
+    justify-self: center;
+  }
+  .comp-dot.cc { background: var(--cc-orange); }
+  .comp-dot.both { background: var(--blue); }
+  .comp-dot.comp { background: var(--slate); }
+
+  /* ── STRENGTHS / LIMITS ── */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .strengths-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    box-shadow: var(--shadow);
+  }
+  .strengths-card h3 {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .strength-item, .limit-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--slate);
+    margin-bottom: 10px;
+    line-height: 1.5;
+  }
+  .check { color: var(--green); font-size: 14px; flex-shrink: 0; margin-top: 1px; }
+  .cross { color: var(--red); font-size: 14px; flex-shrink: 0; margin-top: 1px; }
+
+  /* ── DEAL CLOSER ── */
+  .deal-closer {
+    background: var(--navy);
+    border-radius: var(--radius);
+    padding: 28px 32px;
+    color: white;
+    margin-top: 16px;
+  }
+  .deal-closer h3 {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--cc-orange);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .deal-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .deal-item {
+    background: rgba(255,255,255,.06);
+    border: 1px solid rgba(255,255,255,.1);
+    border-radius: var(--radius-sm);
+    padding: 16px;
+  }
+  .deal-item .di-label { font-size: 11px; color: rgba(255,255,255,.5); margin-bottom: 6px; font-weight: 500; text-transform: uppercase; letter-spacing: .8px; }
+  .deal-item .di-value { font-size: 14px; color: white; line-height: 1.5; font-weight: 500; }
+
+  /* ── SCORE BAR ── */
+  .score-section {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    box-shadow: var(--shadow);
+  }
+  .score-row {
+    display: grid;
+    grid-template-columns: 120px 1fr 40px 40px;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .score-row:last-child { margin-bottom: 0; }
+  .score-label { font-size: 12px; font-weight: 500; color: var(--slate); }
+  .score-bar-wrap {
+    height: 6px;
+    background: var(--light);
+    border-radius: 3px;
+    position: relative;
+    overflow: hidden;
+  }
+  .score-bar-fill {
+    position: absolute;
+    top: 0; left: 0; height: 100%;
+    border-radius: 3px;
+  }
+  .score-bar-fill.cc { background: var(--cc-orange); }
+  .score-bar-fill.comp { background: var(--slate); opacity: 0.5; }
+  .score-val {
+    font-size: 12px;
+    font-weight: 700;
+    text-align: center;
+  }
+  .score-val.cc { color: var(--cc-orange); }
+  .score-val.comp { color: var(--slate); }
+  .score-header {
+    display: grid;
+    grid-template-columns: 120px 1fr 40px 40px;
+    gap: 12px;
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  .score-header span { font-size: 11px; font-weight: 600; color: var(--muted); text-align: center; }
+  .score-header span:nth-child(3) { color: var(--cc-orange); }
+
+  /* ── TARGET ── */
+  .target-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .target-card {
+    border-radius: var(--radius-sm);
+    padding: 16px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  .target-card.cc-target { background: #FFF7ED; border: 1px solid var(--cc-orange-border); color: #7C2D12; }
+  .target-card.not-target { background: var(--light); border: 1px solid var(--border); color: var(--muted); }
+  .target-icon { font-size: 20px; flex-shrink: 0; }
+
+  @media (max-width: 768px) {
+    .page-header { padding: 24px 20px 20px; }
+    .tab-bar { padding: 0 20px; overflow-x: auto; }
+    .content { padding: 24px 20px 60px; }
+    .matchup { grid-template-columns: 1fr; }
+    .vs-badge { display: none; }
+    .two-col { grid-template-columns: 1fr; }
+    .deal-grid { grid-template-columns: 1fr; }
+    .target-grid { grid-template-columns: 1fr; }
+    .score-row, .score-header { grid-template-columns: 80px 1fr 36px 36px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="page-header">
+  <div class="header-logo">
+    <div class="logo-mark">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/>
+      </svg>
+    </div>
+    <span class="logo-name">Clever <span>Cloud</span></span>
+  </div>
+  <h1>Pourquoi choisir Clever Cloud ?</h1>
+  <p>Comparatifs clients — Infrastructure cloud souveraine européenne</p>
+</header>
+
+<nav class="tab-bar">
+  <div class="tab active" onclick="showTab('vercel')">
+    <div class="tab-dot"></div>
+    Clever Cloud vs Vercel
+  </div>
+  <div class="tab" onclick="showTab('scalingo')">
+    <div class="tab-dot"></div>
+    Clever Cloud vs Scalingo
+  </div>
+</nav>
+
+<!-- ══════════════════════════════ VERCEL ══════════════════════════════ -->
+<div class="content active" id="tab-vercel">
+
+  <div class="matchup">
+    <div class="matchup-player">
+      <div class="player-icon cc">☁️</div>
+      <h2>Clever Cloud</h2>
+      <p>PaaS souverain européen · Infrastructure propre</p>
+    </div>
+    <div class="vs-badge">VS</div>
+    <div class="matchup-player">
+      <div class="player-icon competitor">▲</div>
+      <h2>Vercel</h2>
+      <p>Plateforme frontend serverless · 100 % AWS</p>
+    </div>
+    <div class="verdict-bar">
+      <div class="verdict-pill">✓ Recommandé pour le backend &amp; la souveraineté</div>
+      <p><strong>Ce ne sont pas des concurrents directs.</strong> Vercel est taillé pour le frontend Next.js ; Clever Cloud couvre l'ensemble du backend et les exigences réglementaires européennes. Pour toute application avec processus persistants, données sensibles ou contraintes HDS, le choix est sans ambiguïté.</p>
+    </div>
+  </div>
+
+  <div class="section-title">Comparaison par domaine</div>
+
+  <div class="category-grid">
+
+    <div class="category-card cc-wins">
+      <div class="cat-header">
+        <div class="cat-icon-label">
+          <div class="cat-icon">⚙️</div>
+          <span class="cat-name">Modèle d'exécution</span>
+        </div>
+        <span class="winner-badge cc">Clever Cloud</span>
+      </div>
+      <div class="comparison-rows">
+        <div class="comp-row">
+          <div class="comp-cell good">VMs persistantes — WebSockets, SSE, workers sans limite de durée</div>
+          <div class="comp-dot cc"></div>
+          <div class="comp-cell bad right">Serverless — 800s max, pas de WebSockets, pas de TCP/UDP</div>
+        </div>
+        <div class="comp-row">
+          <div class="comp-cell good">18 runtimes + Docker natif</div>
+          <div class="comp-dot cc"></div>
+          <div class="comp-cell right">~8 runtimes, pas de Docker</div>
+        </div>
+        <div class="comp-row">
+          <div class="comp-cell good">Scaling jusqu'à 32 Go RAM / 16 vCPU</div>
+          <div class="comp-dot cc"></div>
+          <div class="comp-cell right">Max 4 Go / 2 vCPU (Pro)</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="category-card cc-wins">
+      <div class="cat-header">
+        <div class="cat-icon-label">
+          <div class="cat-icon">🇪🇺</div>
+          <span class="cat-name">Souveraineté &amp; conformité</span>
+        </div>
+        <span class="winner-badge cc">Clever Cloud</span>
+      </div>
+      <div class="comparison-rows">
+        <div class="comp-row">
+          <div class="comp-cell good">Infrastructure propre, 100 % européenne</div>
+          <div class="comp-dot cc"></div>
+          <div class="comp-cell bad right">100 % AWS — soumis au Cloud Act américain</div>
+        </div>
+        <div class="comp-row">
+          <div class="comp-cell good">Certification HDS (données de santé)</div>
+          <div class="comp-dot cc"></div>
+          <div class="comp-cell right">HIPAA disponible (BAA à 350 $/mois)</div>
+        </div>
+        <div class="comp-row">
+          <div class="comp-cell good">Pas de transit extra-UE</div>
+          <div class="comp-dot cc"></div>
+          <div class="comp-cell right">GDPR conforme, mais hébergement US</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="category-card cc-wins">
+      <div class="cat-header">
+        <div class="cat-icon-label">
+          <div class="cat-icon">🗄️</div>
+          <span class="cat-name">Services managés</span>
+        </div>
+        <span class="winner-badge cc">Clever Cloud</span>
+      </div>
+      <div class="comparison-rows">
+        <div class="comp-row">
+          <div class="comp-cell good">BDD first-party : PG, MySQL, Mongo, Redis, Elastic</div>
+          <div class="comp-dot cc"></div>
+          <div class="comp-cell right">BDD via marketplace tiers (Neon, Upstash…)</div>
+        </div>
+        <div class="comp-row">
+          <div class="comp-cell good">Apache Pulsar, Keycloak, Jenkins, Metabase, KMS</div>
+          <div class="comp-dot cc"></div>
+          <div class="comp-cell bad right">Aucun équivalent</div>
+        </div>
+        <div class="comp-row">
+          <div class="comp-cell good">Otoroshi : API gateway + WAF OWASP + LLM proxy</div>
+          <div class="comp-dot cc"></div>
+          <div class="comp-cell right">WAF OWASP réservé Enterprise uniquement</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="category-card cc-wins">
+      <div class="cat-header">
+        <div class="cat-icon-label">
+          <div class="cat-icon">💰</div>
+          <span class="cat-name">Prévisibilité des coûts</span>
+        </div>
+        <span class="winner-badge cc">Clever Cloud</span>
+      </div>
+      <div class="comparison-rows">
+        <div class="comp-row">
+          <div class="comp-cell good">Facturation à la seconde par instance — variation ±5 %/mois</div>
+          <div class="comp-dot cc"></div>
+          <div class="comp-cell bad right">Par invocation + egress : risque d'explosion à fort trafic</div>
+        </div>
+        <div class="comp-row">
+          <div class="comp-cell good">Logs 7 jours inclus</div>
+          <div class="comp-dot cc"></div>
+          <div class="comp-cell bad right">Logs 1 h (Hobby) à 3 jours (Enterprise)</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="category-card competitor-wins">
+      <div class="cat-header">
+        <div class="cat-icon-label">
+          <div class="cat-icon">🌍</div>
+          <span class="cat-name">CDN &amp; distribution globale</span>
+        </div>
+        <span class="winner-badge comp">Vercel</span>
+      </div>
+      <div class="comparison-rows">
+        <div class="comp-row">
+          <div class="comp-cell">Varnish local — CDN tiers requis (Cloudflare)</div>
+          <div class="comp-dot comp"></div>
+          <div class="comp-cell good right">126+ PoPs dans 51 pays, CDN framework-aware</div>
+        </div>
+        <div class="comp-row">
+          <div class="comp-cell">11 régions compute</div>
+          <div class="comp-dot comp"></div>
+          <div class="comp-cell good right">20 régions compute + edge mondial</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="category-card competitor-wins">
+      <div class="cat-header">
+        <div class="cat-icon-label">
+          <div class="cat-icon">🔁</div>
+          <span class="cat-name">DX Frontend</span>
+        </div>
+        <span class="winner-badge comp">Vercel</span>
+      </div>
+      <div class="comparison-rows">
+        <div class="comp-row">
+          <div class="comp-cell">Pas de preview deploy natif par PR</div>
+          <div class="comp-dot comp"></div>
+          <div class="comp-cell good right">Preview deploy automatique par PR</div>
+        </div>
+        <div class="comp-row">
+          <div class="comp-cell">Pas d'optimisation d'images intégrée</div>
+          <div class="comp-dot comp"></div>
+          <div class="comp-cell good right">Optimisation WebP/AVIF au niveau CDN</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="section-title">Score global par axe</div>
+  <div class="score-section">
+    <div class="score-header">
+      <span></span><span></span>
+      <span>CC</span>
+      <span style="color:var(--slate)">Vercel</span>
+    </div>
+    <div class="score-row">
+      <div class="score-label">Souveraineté</div>
+      <div class="score-bar-wrap"><div class="score-bar-fill cc" style="width:95%"></div></div>
+      <div class="score-val cc">9.5</div>
+      <div class="score-val comp">3</div>
+    </div>
+    <div class="score-row">
+      <div class="score-label">Backend / API</div>
+      <div class="score-bar-wrap"><div class="score-bar-fill cc" style="width:92%"></div></div>
+      <div class="score-val cc">9.2</div>
+      <div class="score-val comp">5</div>
+    </div>
+    <div class="score-row">
+      <div class="score-label">Services managés</div>
+      <div class="score-bar-wrap"><div class="score-bar-fill cc" style="width:88%"></div></div>
+      <div class="score-val cc">8.8</div>
+      <div class="score-val comp">5</div>
+    </div>
+    <div class="score-row">
+      <div class="score-label">Prévisibilité coûts</div>
+      <div class="score-bar-wrap"><div class="score-bar-fill cc" style="width:85%"></div></div>
+      <div class="score-val cc">8.5</div>
+      <div class="score-val comp">5</div>
+    </div>
+    <div class="score-row">
+      <div class="score-label">CDN / Edge</div>
+      <div class="score-bar-wrap"><div class="score-bar-fill cc" style="width:40%"></div></div>
+      <div class="score-val cc">4</div>
+      <div class="score-val comp">9.5</div>
+    </div>
+    <div class="score-row">
+      <div class="score-label">DX Frontend</div>
+      <div class="score-bar-wrap"><div class="score-bar-fill cc" style="width:45%"></div></div>
+      <div class="score-val cc">4.5</div>
+      <div class="score-val comp">9</div>
+    </div>
+  </div>
+
+  <div class="section-title">Quand choisir Clever Cloud ?</div>
+  <div class="target-grid">
+    <div class="target-card cc-target">
+      <div class="target-icon">✅</div>
+      <div>Application backend, API, workers ou microservices avec processus persistants (WebSockets, queues, CRON)</div>
+    </div>
+    <div class="target-card cc-target">
+      <div class="target-icon">✅</div>
+      <div>Données sensibles soumises à HDS, RGPD strict, ou contraintes sectorielles (santé, défense, institutionnel)</div>
+    </div>
+    <div class="target-card cc-target">
+      <div class="target-icon">✅</div>
+      <div>Besoin de Docker, .NET, Rust, Elixir ou d'un runtime non supporté par les plateformes serverless</div>
+    </div>
+    <div class="target-card cc-target">
+      <div class="target-icon">✅</div>
+      <div>Budget maîtrisé : trafic variable ou imprévisible où la facturation à l'invocation devient risquée</div>
+    </div>
+    <div class="target-card not-target">
+      <div class="target-icon">➡️</div>
+      <div>Site vitrine Next.js avec fort besoin de CDN mondial et preview deploy par PR → Vercel reste pertinent</div>
+    </div>
+    <div class="target-card not-target">
+      <div class="target-icon">➡️</div>
+      <div>Prototype JAMstack sans contrainte réglementaire et équipe frontend orientée Vercel/Next → coexistence possible</div>
+    </div>
+  </div>
+
+  <div class="deal-closer">
+    <h3>🎯 Arguments de closing</h3>
+    <div class="deal-grid">
+      <div class="deal-item">
+        <div class="di-label">Réversibilité</div>
+        <div class="di-value">Chez Vercel, votre backend devient dépendant de Next.js et de l'écosystème AWS. Avec Clever Cloud : 18 runtimes, Docker, portabilité totale.</div>
+      </div>
+      <div class="deal-item">
+        <div class="di-label">Coûts cachés Vercel</div>
+        <div class="di-value">À fort trafic, les surcoûts d'invocations + egress peuvent multiplier la facture par 3 à 5×. Clever Cloud : ±5 % de variation mensuelle.</div>
+      </div>
+      <div class="deal-item">
+        <div class="di-label">Cloud Act</div>
+        <div class="di-value">Vercel = 100 % AWS = soumis au droit américain. Toute donnée peut être requise par les autorités US, même hébergée en Europe.</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ══════════════════════════════ SCALINGO ══════════════════════════════ -->
+<div class="content" id="tab-scalingo">
+
+  <div class="matchup">
+    <div class="matchup-player">
+      <div class="player-icon cc">☁️</div>
+      <h2>Clever Cloud</h2>
+      <p>PaaS européen · 11 régions · Infrastructure propre</p>
+    </div>
+    <div class="vs-badge">VS</div>
+    <div class="matchup-player">
+      <div class="player-icon competitor">🟣</div>
+      <h2>Scalingo</h2>
+      <p>PaaS français · 2 régions Paris · Buildpacks Heroku</p>
+    </div>
+    <div class="verdict-bar">
+      <div class="verdict-pill">✓ Recommandé pour les projets complexes</div>
+      <p><strong>Deux PaaS souverains français.</strong> Scalingo excelle sur la simplicité et la migration Heroku. Clever Cloud s'impose dès que le projet dépasse les buildpacks standard : Docker, scaling >4 Go, messaging, services managés, ou couverture internationale.</p>
+    </div>
+  </div>
+
+  <div class="section-title">Comparaison par domaine</div>
+
+  <div class="category-grid">
+
+    <div class="category-card cc-wins">
+      <div class="cat-header">
+        <div class="cat-icon-label">
+          <div class="cat-icon">⚙️</div>
+          <span class="cat-name">Puissance de calcul</span>
+        </div>
+        <span class="winner-badge cc">Clever Cloud</span>
+      </div>
+      <div class="comparison-rows">
+        <div class="comp-row">
+          <div class="comp-cell good">Jusqu'à 32 Go RAM / 16 vCPU (libre-service)</div>
+          <div class="comp-dot cc"></div>
+          <div class="comp-cell bad right">Max 4 Go RAM en libre-service (2XL)</div>
+        </div>
+        <div class="comp-row">
+          <div class="comp-cell good">18 runtimes natifs + Docker natif</div>
+          <div class="comp-dot cc"></div>
+          <div class="comp-cell bad right">~12 runtimes buildpack — pas de Docker</div>
+        </div>
+        <div class="comp-row">
+          <div class="comp-cell good">.NET, Rust, Haskell, Elixir, Scala natifs</div>
+          <div class="comp-dot cc"></div>
+          <div class="comp-cell right">Custom buildpacks non officiels uniquement</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="category-card cc-wins">
+      <div class="cat-header">
+        <div class="cat-icon-label">
+          <div class="cat-icon">🌍</div>
+          <span class="cat-name">Couverture géographique</span>
+        </div>
+        <span class="winner-badge cc">Clever Cloud</span>
+      </div>
+      <div class="comparison-rows">
+        <div class="comp-row">
+          <div class="comp-cell good">11 régions : France, UK, Pologne, Canada, Singapour, Sydney</div>
+          <div class="comp-dot cc"></div>
+          <div class="comp-cell bad right">2 régions — toutes à Paris</div>
+        </div>
+        <div class="comp-row">
+          <div class="comp-cell good">Présence EU + Amérique du Nord + APAC</div>
+          <div class="comp-dot cc"></div>
+          <div class="comp-cell bad right">Strictement limité à la France</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="category-card cc-wins">
+      <div class="cat-header">
+        <div class="cat-icon-label">
+          <div class="cat-icon">🗄️</div>
+          <span class="cat-name">Écosystème de services</span>
+        </div>
+        <span class="winner-badge cc">Clever Cloud</span>
+      </div>
+      <div class="comparison-rows">
+        <div class="comp-row">
+          <div class="comp-cell good">Cellar (S3), FS Bucket, Apache Pulsar</div>
+          <div class="comp-dot cc"></div>
+          <div class="comp-cell bad right">Pas de stockage objet ni de messaging</div>
+        </div>
+        <div class="comp-row">
+          <div class="comp-cell good">PostgreSQL avec 40+ extensions (pgvector, pg_cron, pgaudit…)</div>
+          <div class="comp-dot cc"></div>
+          <div class="comp-cell right">29 extensions (manque plv8, pg_cron, pgaudit)</div>
+        </div>
+        <div class="comp-row">
+          <div class="comp-cell good">Keycloak, Jenkins, Metabase, Matomo, KMS managés</div>
+          <div class="comp-dot cc"></div>
+          <div class="comp-cell bad right">Aucun service applicatif managé</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="category-card cc-wins">
+      <div class="cat-header">
+        <div class="cat-icon-label">
+          <div class="cat-icon">🔒</div>
+          <span class="cat-name">Réseau &amp; sécurité</span>
+        </div>
+        <span class="winner-badge cc">Clever Cloud</span>
+      </div>
+      <div class="comparison-rows">
+        <div class="comp-row">
+          <div class="comp-cell good">WAF Otoroshi + OWASP CRS inclus</div>
+          <div class="comp-dot cc"></div>
+          <div class="comp-cell bad right">Pas de WAF — Cloudflare/Sucuri externe requis</div>
+        </div>
+        <div class="comp-row">
+          <div class="comp-cell good">Network Groups WireGuard, SSH en prod</div>
+          <div class="comp-dot cc"></div>
+          <div class="comp-cell bad right">Pas de réseau privé inter-apps, pas de SSH</div>
+        </div>
+        <div class="comp-row">
+          <div class="comp-cell good">IP fixe dédiée (30 €/mois)</div>
+          <div class="comp-dot cc"></div>
+          <div class="comp-cell right">IPs partagées, pas de dédiée documentée</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="category-card tie">
+      <div class="cat-header">
+        <div class="cat-icon-label">
+          <div class="cat-icon">🏥</div>
+          <span class="cat-name">Conformité réglementaire</span>
+        </div>
+        <span class="winner-badge tie">Similaire</span>
+      </div>
+      <div class="comparison-rows">
+        <div class="comp-row">
+          <div class="comp-cell good">HDS sur toutes les BDD managées</div>
+          <div class="comp-dot both"></div>
+          <div class="comp-cell right">HDS sur PG, MySQL, Redis uniquement</div>
+        </div>
+        <div class="comp-row">
+          <div class="comp-cell">Pas de SecNumCloud</div>
+          <div class="comp-dot both"></div>
+          <div class="comp-cell good right">SecNumCloud (région osc-secnum-fr1)</div>
+        </div>
+        <div class="comp-row">
+          <div class="comp-cell">Infrastructure propre EU</div>
+          <div class="comp-dot both"></div>
+          <div class="comp-cell">3DS Outscale (Dassault) — France</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="category-card competitor-wins">
+      <div class="cat-header">
+        <div class="cat-icon-label">
+          <div class="cat-icon">🚀</div>
+          <span class="cat-name">Migration Heroku &amp; DX</span>
+        </div>
+        <span class="winner-badge comp">Scalingo</span>
+      </div>
+      <div class="comparison-rows">
+        <div class="comp-row">
+          <div class="comp-cell">Compatibilité Heroku partielle</div>
+          <div class="comp-dot comp"></div>
+          <div class="comp-cell good right">Compatibilité quasi-complète : Procfile, buildpacks, one-click deploy</div>
+        </div>
+        <div class="comp-row">
+          <div class="comp-cell">Pas de review apps natives</div>
+          <div class="comp-dot comp"></div>
+          <div class="comp-cell good right">Review apps natives par PR/MR</div>
+        </div>
+        <div class="comp-row">
+          <div class="comp-cell">Logs 7 jours</div>
+          <div class="comp-dot comp"></div>
+          <div class="comp-cell good right">Rétention logs 1 an (obligation légale FR)</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="section-title">Score global par axe</div>
+  <div class="score-section">
+    <div class="score-header">
+      <span></span><span></span>
+      <span>CC</span>
+      <span style="color:var(--slate)">Scalingo</span>
+    </div>
+    <div class="score-row">
+      <div class="score-label">Puissance compute</div>
+      <div class="score-bar-wrap"><div class="score-bar-fill cc" style="width:93%"></div></div>
+      <div class="score-val cc">9.3</div>
+      <div class="score-val comp">5</div>
+    </div>
+    <div class="score-row">
+      <div class="score-label">Couverture géo</div>
+      <div class="score-bar-wrap"><div class="score-bar-fill cc" style="width:90%"></div></div>
+      <div class="score-val cc">9</div>
+      <div class="score-val comp">2</div>
+    </div>
+    <div class="score-row">
+      <div class="score-label">Écosystème services</div>
+      <div class="score-bar-wrap"><div class="score-bar-fill cc" style="width:90%"></div></div>
+      <div class="score-val cc">9</div>
+      <div class="score-val comp">5.5</div>
+    </div>
+    <div class="score-row">
+      <div class="score-label">Sécurité réseau</div>
+      <div class="score-bar-wrap"><div class="score-bar-fill cc" style="width:88%"></div></div>
+      <div class="score-val cc">8.8</div>
+      <div class="score-val comp">5</div>
+    </div>
+    <div class="score-row">
+      <div class="score-label">Conformité HDS</div>
+      <div class="score-bar-wrap"><div class="score-bar-fill cc" style="width:82%"></div></div>
+      <div class="score-val cc">8.2</div>
+      <div class="score-val comp">7</div>
+    </div>
+    <div class="score-row">
+      <div class="score-label">Simplicité / DX</div>
+      <div class="score-bar-wrap"><div class="score-bar-fill cc" style="width:60%"></div></div>
+      <div class="score-val cc">6</div>
+      <div class="score-val comp">8.5</div>
+    </div>
+  </div>
+
+  <div class="section-title">Quand choisir Clever Cloud ?</div>
+  <div class="target-grid">
+    <div class="target-card cc-target">
+      <div class="target-icon">✅</div>
+      <div>Application nécessitant plus de 4 Go de RAM ou un runtime non couvert par les buildpacks Heroku standard</div>
+    </div>
+    <div class="target-card cc-target">
+      <div class="target-icon">✅</div>
+      <div>Projet multi-régions (Europe + Canada/APAC) ou pour des clients exigeant une région hors de France</div>
+    </div>
+    <div class="target-card cc-target">
+      <div class="target-icon">✅</div>
+      <div>Besoin de messaging (Pulsar), stockage objet (Cellar), IAM (Keycloak) ou BI (Metabase) en managé</div>
+    </div>
+    <div class="target-card cc-target">
+      <div class="target-icon">✅</div>
+      <div>Exigences de sécurité réseau avancées : WAF intégré, SSH en production, réseau privé inter-apps</div>
+    </div>
+    <div class="target-card not-target">
+      <div class="target-icon">➡️</div>
+      <div>Migration depuis Heroku à budget limité et stack buildpack classique → Scalingo est plus simple</div>
+    </div>
+    <div class="target-card not-target">
+      <div class="target-icon">➡️</div>
+      <div>Besoin SecNumCloud qualifié (organismes publics, OIV) → Scalingo dispose de la région dédiée</div>
+    </div>
+  </div>
+
+  <div class="deal-closer">
+    <h3>🎯 Arguments de closing</h3>
+    <div class="deal-grid">
+      <div class="deal-item">
+        <div class="di-label">Scalabilité réelle</div>
+        <div class="di-value">Scalingo bloque à 4 Go en libre-service. Pour un pic de charge ou une app data-intensive, Clever Cloud monte à 32 Go sans passer par le support.</div>
+      </div>
+      <div class="deal-item">
+        <div class="di-label">Tout-en-un managé</div>
+        <div class="di-value">Avec Scalingo : votre équipe doit gérer S3 externe, Kafka externe, Keycloak externe. Chez Clever Cloud, tout est first-party, facturé et supporté au même endroit.</div>
+      </div>
+      <div class="deal-item">
+        <div class="di-label">Présence internationale</div>
+        <div class="di-value">Si votre client a des filiales ou utilisateurs hors de France, Scalingo ne peut pas les servir localement. Clever Cloud : 11 régions, 4 continents.</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function showTab(name) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.content').forEach(c => c.classList.remove('active'));
+  event.currentTarget.classList.add('active');
+  document.getElementById('tab-' + name).classList.add('active');
+}
+</script>
+</body>
+</html>
